@@ -2,6 +2,8 @@
 
 An interactive Tableau dashboard analyzing 1,135+ RERA-registered real estate projects across Mumbai City district, uncovering where genuine buyer demand exists, which areas have the most project delays, and where legal/complaint risk is concentrated.
 
+🔗 **[View the live interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/amey.padval/viz/MumbaiCityRealEstateDemandDelayRiskAnalysis_/Dashboard1)**
+
 ---
 
 ## Project Overview
@@ -36,12 +38,12 @@ The goal was to move beyond "visualizing data" into "answering a real question a
 
 ## Dashboard Structure
 
-- **Project Type Overview** — market composition (Residential vs Commercial vs Industrial)
-- **Top Areas by Booking Rate** — where demand is genuinely strongest
-- **Delay Analysis by Area** — proportion of on-time vs delayed projects per locality
-- **Risk Ranking** — promoters/areas with the highest concentration of complaints and legal cases
+- **Categories** — market composition by project type (Residential vs Commercial vs Industrial vs Mixed-use)
+- **Demand as per area** — booking rate by location, showing where genuine buyer demand is strongest vs weakest
+- **Unreliable builders** — proportion of on-time vs delayed projects by area, using the revised/extended completion date flag
+- **Risk score** — promoters and areas ranked by combined complaint + legal case count
 
-All charts are cross-filtered — clicking any area updates the rest of the dashboard.
+All four sheets are combined into a single interactive dashboard, with cross-filtering enabled — clicking any area or category updates the other views.
 
 ## Key Insights
 
@@ -57,7 +59,11 @@ All charts are cross-filtered — clicking any area updates the rest of the dash
 
 **Practical takeaway:** The healthiest zones for a buyer or investor are ones combining high booking % with low delay rate (like Chembur) — areas with high booking but also high delay (like Delisle Road) indicate strong demand but risk on delivery timing, worth closer due diligence before purchase.
 
+## Limitations
+
+- Location coordinates were missing for ~28% of projects, and complaint/case data was only available for a subset of records — noted transparently rather than papered over.
+- Pin-code-to-area mapping is based on Indian postal zone boundaries and may group several neighborhoods under one postal division name.
+
 ## Author
 
 Amey Padval — [LinkedIn](https://linkedin.com/in/ameypadval99)
-
