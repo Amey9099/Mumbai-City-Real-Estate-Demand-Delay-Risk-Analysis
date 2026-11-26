@@ -59,6 +59,17 @@ All four sheets are combined into a single interactive dashboard, with cross-fil
 
 **Practical takeaway:** The healthiest zones for a buyer or investor are ones combining high booking % with low delay rate (like Chembur) — areas with high booking but also high delay (like Delisle Road) indicate strong demand but risk on delivery timing, worth closer due diligence before purchase.
 
+## Phase 2: Anomaly Detection with AI Explanations (Python)
+
+To go beyond the dashboard, I added a Python pipeline (pandas + Gemini API) that flags unusual projects automatically.
+
+1. Rebuilds booking %, delay flag and risk score in pandas and joins pin codes to area names.
+2. Calculates each area's baseline: average and standard deviation of booking % and risk score (areas with 5+ projects only).
+3. Flags a project as an anomaly if its risk score is more than 2.5 standard deviations above its area's average, or its booking % is more than 2 standard deviations away from it. This flagged [N] of 1,135 projects.
+4. Sends each flagged project to an LLM, which returns a one-sentence plain-English explanation for a buyer to investigate.
+
+Output: flagged_anomalies.csv. The email-alert step (Gmail SMTP) is written but not yet tested.
+
 ## Limitations
 
 - Location coordinates were missing for ~28% of projects, and complaint/case data was only available for a subset of records — noted transparently rather than papered over.
